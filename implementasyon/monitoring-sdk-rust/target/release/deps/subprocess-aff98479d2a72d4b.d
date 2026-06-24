@@ -1,0 +1,12 @@
+/usr/src/app/target/release/deps/subprocess-aff98479d2a72d4b.d: /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/lib.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/builder.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/communicate.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/popen.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/posix.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/os_common.rs
+
+/usr/src/app/target/release/deps/libsubprocess-aff98479d2a72d4b.rlib: /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/lib.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/builder.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/communicate.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/popen.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/posix.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/os_common.rs
+
+/usr/src/app/target/release/deps/libsubprocess-aff98479d2a72d4b.rmeta: /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/lib.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/builder.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/communicate.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/popen.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/posix.rs /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/os_common.rs
+
+/usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/lib.rs:
+/usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/builder.rs:
+/usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/communicate.rs:
+/usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/popen.rs:
+/usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/posix.rs:
+/usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/subprocess-0.2.13/src/os_common.rs:

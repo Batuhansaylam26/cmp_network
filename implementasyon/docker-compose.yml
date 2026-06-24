@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  lte_db:
+    image: mysql:8.0
+    container_name: lte_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: lte_monitoring
+    networks:
+      lte_net:
+        ipv4_address: 172.16.0.2
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  lte_epc:
+    build: ./network-sim
+    container_name: lte_epc
+    privileged: true 
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - "/dev/net/tun:/dev/net/tun" 
+    networks:
+      lte_net:
+        ipv4_address: 172.16.0.3
+    sysctls:
+      - net.ipv4.conf.all.rp_filter=0
+
+  lte_enb:
+    build: ./network-sim
+    container_name: lte_enb
+    networks:
+      lte_net:
+        ipv4_address: 172.16.0.4
+    depends_on:
+      - lte_epc
+    stdin_open: true 
+    tty: true        
+    restart: always
+    privileged: true
+    sysctls:
+      - net.ipv4.conf.all.rp_filter=0
+
+  lte_ue:
+    build: ./network-sim
+    container_name: lte_ue
+    privileged: true
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    networks:
+      lte_net:
+        ipv4_address: 172.16.0.5
+    depends_on:
+      - lte_enb
+    stdin_open: true 
+    tty: true        
+    sysctls:
+      - net.ipv4.conf.all.rp_filter=0
+
+  rust_sniffer:
+    build: ./monitoring-sdk-rust
+    container_name: rust_sniffer
+    network_mode: "service:lte_ue"
+    depends_on:
+      - lte_db
+      - lte_ue
+    volumes:
+      - ./monitoring-sdk-rust:/usr/src/app
+      - ./srsran_configs/user_db.csv:/etc/srsran/user_db.csv:ro
+    working_dir: /usr/src/app
+    command: sh -c "cargo build --release && ./target/release/monitoring-sdk-rust"
+
+  ml_trainer:
+    build: ./ml
+    container_name: ml_trainer
+    volumes:
+      - ./outputs:/app/outputs
+    networks:
+      - lte_net
+    restart: "no"
+
+networks:
+  lte_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.0.0/24
+
+volumes:
+  mysql_data:

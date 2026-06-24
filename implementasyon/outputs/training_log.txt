@@ -1,0 +1,14 @@
+🎬 Eğitim ve Karşılaştırma süreci başlatıldı...
+📊 Sınıf Dağılımı:
+network_degraded
+0    1021
+1     310
+Name: count, dtype: int64
+
+--- Logistic Regression Eğitiliyor ---
+
+--- Random Forest Eğitiliyor ---
+
+--- XGBoost Eğitiliyor ---
+
+💾 Başarı tablosu ve grafikler /Users/batuhansaylam/Desktop/project_comp/outputs altına kaydedildi.
